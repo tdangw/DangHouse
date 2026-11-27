@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ===================== LIGHT MODE (default) ===================== */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 1rem;
+
+    /* Custom adaptive colors – LIGHT (Optimized for Contrast) */
+    --text-vibrant: #0284c7;        
+    --text-muted: #334155;          /* Slate-700 (Darker for better legibility) */
+    --card-bg-glass: rgba(255, 255, 255, 0.96); 
+    --sidebar-bg: rgba(248, 250, 252, 0.92);
+    --card-border: rgba(15, 23, 42, 0.08);
+    --item-hover-bg: rgba(224, 242, 254, 0.6);
+    --heading-color: #0f172a;       /* Slate-900 */
+    --label-color: #334155;         /* Slate-700 */
+
+    /* Functional category colors */
+    --electricity-bg: #fefce8;      
+    --electricity-text: #92400e;    
+    --water-bg: #f0f9ff;            
+    --water-text: #075985;          
+    --input-bg: #f8fafc;
+    --btn-primary: #0284c7;
+    --btn-success: #10b981;         /* Emerald-500 */
+    --header-gradient-start: #0ea5e9;
+    --header-gradient-end: #0369a1;
+
+    /* Category colors - high contrast */
+    --cat-room: #1e1b4b;            
+    --cat-elec: #78350f;            
+    --cat-water: #0c4a6e;           
+    --cat-internet: #581c87;        
+    --cat-trash: #0f172a;           
+    --cat-other: #18181b;           
+  }
+
+  /* ===================== DARK MODE ===================== */
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 217 33% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    /* Custom adaptive colors – DARK (Optimized for Contrast) */
+    --text-vibrant: #7dd3fc;        /* Sky-300 pops more on dark */
+    --text-muted: #cbd5e1;          /* Slate-300 (Readable on dark) */
+    --card-bg-glass: rgba(15, 23, 42, 0.94);
+    --sidebar-bg: rgba(2, 6, 23, 0.92);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --item-hover-bg: rgba(30, 41, 59, 0.8);
+    --heading-color: #f8fafc;       
+    --label-color: #94a3b8;         /* Slate-400 for secondary info in dark */
+    --btn-success: #10b981;
+    --header-gradient-start: #0369a1;
+    --header-gradient-end: #0c4a6e;
+
+    /* Functional category colors – darkened for contrast */
+    --electricity-bg: rgba(253, 224, 71, 0.1);
+    --electricity-text: #fef08a;    
+    --water-bg: rgba(125, 211, 252, 0.1);
+    --water-text: #7dd3fc;          
+    --input-bg: rgba(30, 41, 59, 0.6);
+    --btn-primary: #0ea5e9;
+
+    /* Category colors - DARK */
+    --cat-room: #c7d2fe;            
+    --cat-elec: #fef08a;            
+    --cat-water: #a5f3fc;           
+    --cat-internet: #e9d5ff;        
+    --cat-trash: #f1f5f9;           
+    --cat-other: #f4f4f5;           
+  }
+
+  /* ===================== TIME-BASED ADAPTIVE (EVENING) ===================== */
+  [data-time="evening"] {
+    --heading-color: #ffffff;
+    --text-vibrant: #bae6fd;        /* Sky-200 for maximum glow on evening bg */
+    --text-muted: #e2e8f0;          /* Slate-200 (Brighter for evening legibility) */
+    --card-border: rgba(255, 255, 255, 0.12);
+    --label-color: #cbd5e1;         /* Slate-300 */
+
+    /* Category colors - EVENING */
+    --cat-room: #c7d2fe;
+    --cat-elec: #fef08a;
+    --cat-water: #a5f3fc;
+    --cat-internet: #e9d5ff;
+    --cat-trash: #f1f5f9;
+    --cat-other: #f4f4f5;
+  }
+
+}
+
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-image: var(--bg-image, url('/bg_morning.png'));
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: hsl(var(--foreground));
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    min-height: 100vh;
+    letter-spacing: -0.01em;
+  }
+
+  /* Specific Fix for "Blurry" Thick Text */
+  .font-black {
+    font-weight: 800 !important; /* Cap weight at ExtraBold instead of Black for clarity */
+    letter-spacing: -0.01em;
+  }
+
+  .font-bold {
+    font-weight: 700 !important;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-vibrant {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Light mode overlay – slightly cleaner tint */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(248, 250, 252, 0.35), rgba(248, 250, 252, 0.5));
+    z-index: -1;
+  }
+
+  /* Dark mode overlay – deeper tint for dark mode legibility */
+  .dark body::before {
+    background: linear-gradient(to bottom, rgba(2, 6, 23, 0.65), rgba(2, 6, 23, 0.75));
+  }
+
+  /* When evening bg is active AND light mode, add a gentle warm tint */
+  [data-time="evening"] body::before {
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.6));
+  }
+
+  /* When dark mode + evening bg: maximum overlay */
+  .dark[data-time="evening"] body::before,
+  [data-time="evening"].dark body::before {
+    background: linear-gradient(to bottom, rgba(2, 6, 23, 0.65), rgba(2, 6, 23, 0.75));
+  }
+}
+
+
+@layer utilities {
+  .shadow-premium {
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.03), 0 4px 6px -2px rgba(0, 0, 0, 0.01);
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

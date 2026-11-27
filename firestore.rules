@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasAppAccess() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/appAccess/$(request.auth.uid));
+    }
+
+    function ownsExistingData() {
+      return hasAppAccess() && resource.data.user_id == request.auth.uid;
+    }
+
+    function ownsNewData() {
+      return hasAppAccess() && request.resource.data.user_id == request.auth.uid;
+    }
+
+    match /appAccess/{userId} {
+      allow get: if isAuthenticated() && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    match /profiles/{userId} {
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow read, update, delete: if hasAppAccess() && request.auth.uid == userId;
+    }
+
+    match /expenses/{id} {
+      allow read, delete: if ownsExistingData();
+      allow create: if ownsNewData();
+      allow update: if ownsExistingData() && request.resource.data.user_id == request.auth.uid;
+    }
+
+    match /budgets/{id} {
+      allow read, delete: if ownsExistingData();
+      allow create: if ownsNewData();
+      allow update: if ownsExistingData() && request.resource.data.user_id == request.auth.uid;
+    }
+
+    match /categories/{id} {
+      allow read, delete: if ownsExistingData();
+      allow create: if ownsNewData();
+      allow update: if ownsExistingData() && request.resource.data.user_id == request.auth.uid;
+    }
+
+    match /events/{id} {
+      allow read, delete: if ownsExistingData();
+      allow create: if ownsNewData();
+      allow update: if ownsExistingData() && request.resource.data.user_id == request.auth.uid;
+    }
+
+    match /notes/{id} {
+      allow read, delete: if ownsExistingData();
+      allow create: if ownsNewData();
+      allow update: if ownsExistingData() && request.resource.data.user_id == request.auth.uid;
+    }
+  }
+}
