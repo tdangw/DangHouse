@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import { auth, db } from "@/lib/firebase";
-import { doc, setDoc } from "firebase/firestore";
+import { auth } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,14 +26,6 @@ export default function Register() {
       // Cập nhật họ tên vào profile firebase auth
       await updateProfile(userCredential.user, {
         displayName: fullName
-      });
-
-      // Tạo document profile trong firestore
-      await setDoc(doc(db, "profiles", userCredential.user.uid), {
-        fullName: fullName,
-        email: email,
-        houseName: "Tên nhà",
-        roomName: "Số phòng"
       });
 
       await auth.signOut();

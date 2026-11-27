@@ -1,13 +1,26 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, type User } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+
+const ensureProfile = async (user: User) => {
+  const profileRef = doc(db, "profiles", user.uid);
+  const profile = await getDoc(profileRef);
+  if (!profile.exists()) {
+    await setDoc(profileRef, {
+      fullName: user.displayName || "",
+      email: user.email || "",
+      houseName: "Tên nhà",
+      roomName: "Số phòng"
+    });
+  }
+};
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -29,6 +42,7 @@ export default function Login() {
         setError("Tài khoản chưa được quản trị viên cấp quyền truy cập.");
         return;
       }
+      await ensureProfile(credential.user);
       navigate("/");
     } catch (err: any) {
       setError("Email hoặc mật khẩu không đúng.");
@@ -50,6 +64,7 @@ export default function Login() {
         return;
       }
       
+      await ensureProfile(user);
       navigate("/");
     } catch (err: any) {
       setError("Không thể đăng nhập bằng Google.");

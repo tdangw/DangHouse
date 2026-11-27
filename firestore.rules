@@ -24,8 +24,7 @@ service cloud.firestore {
     }
 
     match /profiles/{userId} {
-      allow create: if isAuthenticated() && request.auth.uid == userId;
-      allow read, update, delete: if hasAppAccess() && request.auth.uid == userId;
+      allow read, write: if hasAppAccess() && request.auth.uid == userId;
     }
 
     match /expenses/{id} {
