@@ -343,8 +343,6 @@ export default function Notes() {
     const end = textarea.selectionEnd;
     const selectedText = editingNoteContent.substring(start, end);
     
-    let newText = "";
-
     if (selectedText.length > 0) {
       // Apply to selection - wrap each line in the selection to maintain compatibility with line-by-line rendering
       const wrapText = (text: string) => {
